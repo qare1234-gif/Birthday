@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>작은이모 생신 축하드려요!</title>
+<meta property="og:title" content="작은이모, 생신 축하드려요! 🎁 선물 뽑기가 기다리고 있어요">
+<meta property="og:description" content="영상 보시고 선물 뽑기까지 하셔야 끝나는 생일 축하">
+<meta property="og:image" content="https://qare1234-gif.github.io/Birthday/og.jpg">
+<meta property="og:url" content="https://qare1234-gif.github.io/Birthday/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#1d1a2f);--ink:light-dark(#1d1a2f,#fff6d6);--card:light-dark(#fffdf4,#2b2745);--pink:#ff3d7f;--blue:#3a86ff;--line:light-dark(#1d1a2f,#fff6d6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 16px;min-height:100svh}
+h1,h2,.big{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer}
+.btn{font-family:Jua,sans-serif;font-size:22px;background:var(--pink);color:#fff;border:3px solid var(--line);border-radius:999px;padding:12px 30px;min-height:52px;box-shadow:0 5px 0 var(--line);transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.btn:focus-visible,.ghost:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.ghost{background:none;border:0;color:inherit;opacity:.7;text-decoration:underline;min-height:44px;padding:0 12px;font-size:14px}
+.scene{width:100%;max-width:560px;display:none;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.scene.on{display:flex;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#intro h1{font-size:clamp(40px,11vw,64px)}
+#intro h1 span{color:var(--pink)}
+.cake{width:min(64vw,260px)}
+.sub{font-size:17px;opacity:.85;margin:0}
+.cake{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fl{transform-box:fill-box;transform-origin:50% 100%;animation:flick .5s infinite alternate;transition:opacity .25s,transform .25s}
+.fl:nth-child(2){animation-delay:.2s}
+@keyframes flick{to{transform:scaleY(1.15) scaleX(.9)}}
+.fl.off{opacity:0;transform:scale(.2)}
+.sm{opacity:0;transition:opacity .4s}.sm.on{opacity:.7}
+.hint{font-family:Jua,sans-serif;font-size:19px;color:var(--pink);margin:0}
+#go.hide{visibility:hidden}
+</style>
+<section class="scene on" id="intro">
+  <svg class="cake" viewBox="0 0 200 190" aria-hidden="true">
+    <g stroke="currentColor" stroke-width="4" stroke-linejoin="round">
+      <rect x="30" y="100" width="140" height="70" rx="10" fill="#ff3d7f"/>
+      <path d="M30 120q12 14 23 0t23 0t24 0t23 0t24 0t23 0" fill="none" stroke="#fff"/>
+      <rect x="50" y="62" width="100" height="42" rx="8" fill="#fffdf4"/>
+      <rect x="18" y="168" width="164" height="12" rx="6" fill="#3a86ff"/>
+      <rect x="70" y="30" width="8" height="32" fill="#3a86ff"/>
+      <rect x="96" y="24" width="8" height="38" fill="#ff3d7f"/>
+      <rect x="122" y="30" width="8" height="32" fill="#3a86ff"/>
+    </g>
+    <g fill="#ffb703"><path class="fl" d="M74 26q-7-8 0-18q7 10 0 18z"/><path class="fl" d="M100 20q-7-8 0-18q7 10 0 18z"/><path class="fl" d="M126 26q-7-8 0-18q7 10 0 18z"/></g>
+    <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity="0"><path class="sm" d="M74 22q-5-6 0-12q5-6 0-12"/><path class="sm" d="M100 16q-5-6 0-12q5-6 0-12"/><path class="sm" d="M126 22q-5-6 0-12q5-6 0-12"/></g>
+    <g fill="transparent"><rect class="hit" x="56" y="0" width="36" height="64"/><rect class="hit" x="82" y="0" width="36" height="64"/><rect class="hit" x="108" y="0" width="36" height="64"/></g>
+  </svg>
+  <h1><span id="nm">작은이모</span>,<br>생신 축하드려요!</h1>
+  <p class="hint" id="hint">👆 케이크 촛불을 눌러서 꺼 주세요 (<span id="cnt">3</span>개 남음)</p>
+  <p class="sub">축하 영상을 하나 준비했어요. 끝까지 보시면 선물이 있어요 🎁</p>
+  <button class="btn hide" id="go">영상 보기 ▶</button>
+  <button class="ghost" id="skipc">촛불은 건너뛸게요</button>
+</section>
+
+<style>
+#video .frame{width:100%;border:4px solid var(--line);border-radius:18px;overflow:hidden;background:#000;box-shadow:0 8px 0 var(--line);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center}
+#vid{width:100%;height:100%;object-fit:contain;display:block}
+.novid{color:#fff6d6;padding:24px;font-size:15px;display:none}
+.novid.on{display:block}
+</style>
+<section class="scene" id="video">
+  <div class="frame">
+    <video id="vid" src="birthday.mp4" playsinline preload="auto"></video>
+    <div class="novid" id="novid">영상을 불러오지 못했어요.<br>아래 버튼을 누르시면 바로 선물 뽑기로 가요.</div>
+  </div>
+  <button class="ghost" id="skip">건너뛰고 선물 뽑기로 →</button>
+</section>
+
+<style>
+#draw h2{font-size:clamp(32px,8vw,46px)}
+.machine{width:100%;max-width:420px;background:var(--pink);border:4px solid var(--line);border-radius:28px;padding:18px;box-shadow:0 8px 0 var(--line)}
+.win{position:relative;height:288px;overflow:hidden;background:var(--card);border:4px solid var(--line);border-radius:16px}
+.win::before,.win::after{content:"";position:absolute;left:0;right:0;height:96px;z-index:2;pointer-events:none}
+.win::before{top:0;background:linear-gradient(var(--card),transparent)}
+.win::after{bottom:0;background:linear-gradient(transparent,var(--card))}
+.mark{position:absolute;left:8px;right:8px;top:96px;height:96px;border:4px dashed var(--blue);border-radius:12px;z-index:3;pointer-events:none}
+.reel{will-change:transform}
+.it{height:96px;display:flex;align-items:center;justify-content:flex-start;gap:14px;font-family:Jua,sans-serif;font-size:clamp(19px,5.4vw,25px);padding:0 22px;text-align:left;line-height:1.15}
+.it img,.it i{flex:none;width:72px;height:72px;border-radius:12px;border:3px solid var(--line);object-fit:cover;background:#fff}
+.it i{font-style:normal;font-size:40px;display:flex;align-items:center;justify-content:center;background:#ffd23f}
+.lights{display:flex;justify-content:space-between;margin:12px 6px 0}
+.lights b{width:14px;height:14px;border-radius:50%;background:#ffd23f;border:2px solid var(--line);animation:blink .8s infinite alternate}
+.lights b:nth-child(even){animation-delay:.4s}
+@keyframes blink{to{background:#fffdf4}}
+.list{font-size:14px;opacity:.8;margin:0;max-width:420px}
+.status{font-family:Jua,sans-serif;font-size:24px;min-height:30px;margin:-4px 0}
+.status.yay{color:var(--pink);animation:shake .15s 6 alternate}
+.status.err{color:#e63946}
+@keyframes shake{from{transform:rotate(-3deg) scale(1.05)}to{transform:rotate(3deg) scale(1.1)}}
+.win.flash{animation:fl .2s 6 alternate}
+@keyframes fl{to{background:#ffe066}}
+</style>
+<section class="scene" id="draw">
+  <h2>운명의 선물 뽑기</h2>
+  <p class="sub">무엇이 나올지 아무도 몰라요… (아마도)</p>
+  <div class="machine">
+    <div class="win"><div class="reel" id="reel"></div><div class="mark"></div></div>
+    <div class="lights"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+  </div>
+  <p class="status" id="status" aria-live="polite"></p>
+  <button class="btn" id="spin">뽑기 시작!</button>
+  <p class="list" id="list"></p>
+</section>
+
+<style>
+#prize .card{width:100%;max-width:420px;background:var(--card);border:4px solid var(--line);border-radius:24px;padding:28px 22px;box-shadow:0 8px 0 var(--line)}
+#prize .card .big{font-size:clamp(34px,9vw,48px);color:var(--pink)}
+.ticket{margin:18px auto 6px;max-width:300px;background:var(--blue);color:#fff;border:3px solid var(--line);border-radius:14px;padding:16px;font-family:Jua,sans-serif;font-size:24px;line-height:1.2;position:relative}
+.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:22px;height:22px;margin-top:-11px;background:var(--card);border:3px solid var(--line);border-radius:50%}
+.ticket::before{left:-13px;clip-path:inset(0 0 0 50%)}
+.ticket::after{right:-13px;clip-path:inset(0 50% 0 0)}
+.ticket small{display:block;font-size:15px;opacity:.9;margin-top:4px}
+.msg{margin:16px 0 0;font-size:16px}
+.gc{display:block;width:100%;max-width:340px;margin:16px auto 0;border-radius:14px;border:3px solid var(--line)}
+#modal{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.75);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px}
+#modal.on{display:flex}
+#modal img{max-width:min(92vw,400px);max-height:78svh;border-radius:12px}
+#modal p{color:#fff;margin:0;font-size:14px}
+</style>
+<section class="scene" id="prize">
+  <div class="card">
+    <p class="sub">🎉 축하드립니다! 당첨 🎉</p>
+    <h2 class="big">상품권!</h2>
+    <img class="gc" src="gift_card.jpg" alt="배스킨라빈스 모바일 금액권 3만원">
+    <div class="ticket"><span id="gift">상품권</span><small>지금 바로 보내드릴게요!</small></div>
+    <button class="btn" id="bar" style="margin-top:14px;font-size:19px;background:var(--blue)">🎁 바코드 보기</button>
+    <p class="msg" id="msg"></p>
+  </div>
+  <button class="btn" id="again">한 번 더 뽑기</button>
+  <button class="ghost" id="replay">영상 다시 보기</button>
+</section>
+
+<div id="modal" role="dialog" aria-label="상품권 바코드"><img src="gift.jpg" alt="배스킨라빈스 3만원 금액권 바코드"><p>사진을 길게 눌러 저장하실 수 있어요</p><button class="btn" id="close">닫기</button></div>
+<canvas id="fx" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9"></canvas>
+
+<script>
+{
+// ===== 여기만 바꾸면 돼요 =====
+const NAME = "작은이모";
+const GIFT = "배스킨라빈스 3만원권";
+const GIFT_NOTE = "지금 바로 보내드릴게요!";
+const MESSAGE = "슈퍼카는 내년에… 아마도요. 작은이모, 생신 진심으로 축하드려요! 💕";
+// =============================
+
+const $ = id => document.getElementById(id);
+$('nm').textContent = NAME;
+$('gift').textContent = GIFT;
+document.querySelector('.ticket small').textContent = GIFT_NOTE;
+$('msg').textContent = MESSAGE;
+document.title = NAME + ' 생신 축하드려요!';
+
+// [사진 또는 이모지, 이름]
+const fake = [
+  ['car.jpg','슈퍼카 한 대'],
+  ['buffett.jpg','워렌 버핏과 저녁식사'],
+  ['apt.jpg','한강뷰 아파트 청약 당첨'],
+  ['bts.jpg','BTS 단독 콘서트'],
+  ['cash.jpg','현금 10억']
+];
+const giftItem = ['🎁', '상품권'];
+fake.forEach(f=>{ if(f[0].includes('.')) new Image().src = f[0]; });
+// ---- 촛불 ----
+let left = 3;
+const fls = document.querySelectorAll('.fl'), sms = document.querySelectorAll('.sm');
+const readyGo = ()=>{ $('go').classList.remove('hide'); $('skipc').style.display='none'; };
+document.querySelectorAll('.hit').forEach((h,i)=>h.addEventListener('click',()=>{
+  if(fls[i].classList.contains('off')) return;
+  fls[i].classList.add('off'); sms[i].parentNode.style.opacity=1; sms[i].classList.add('on');
+  setTimeout(()=>sms[i].classList.remove('on'),900);
+  left--; $('cnt').textContent = left;
+  if(left===0){ $('hint').textContent='🎉 소원 꼭 이루어지실 거예요!'; readyGo(); confetti(); }
+}));
+$('skipc').addEventListener('click', ()=>{ fls.forEach(f=>f.classList.add('off')); $('hint').textContent='🎂'; readyGo(); });
+$('bar').addEventListener('click', ()=>$('modal').classList.add('on'));
+$('close').addEventListener('click', ()=>$('modal').classList.remove('on'));
+$('modal').addEventListener('click', e=>{ if(e.target.id==='modal') $('modal').classList.remove('on'); });
+
+$('list').textContent = '오늘의 선물 후보: ' + fake.map(f=>f[1]).join(', ') + ' 그리고 상품권';
+
+const show = id => {
+  document.querySelectorAll('.scene').forEach(s=>s.classList.toggle('on', s.id===id));
+};
+
+// ---- 영상 ----
+const vid = $('vid');
+let vidOk = true;
+vid.addEventListener('error', ()=>{ vidOk=false; $('novid').classList.add('on'); vid.style.display='none'; $('skip').textContent='선물 뽑기로 →'; });
+vid.addEventListener('ended', ()=>{ toDraw(); });
+$('go').addEventListener('click', ()=>{
+  show('video');
+  if(vidOk){ vid.currentTime=0; const p=vid.play(); if(p) p.catch(()=>{ vid.controls=true; }); }
+});
+$('skip').addEventListener('click', ()=>{ vid.pause(); toDraw(); });
+$('replay').addEventListener('click', ()=>{ show('video'); if(vidOk){ vid.currentTime=0; vid.play().catch(()=>{vid.controls=true;}); } });
+
+// ---- 뽑기 ----
+const H = 96, reel = $('reel');
+let target = 0, spinning = false, spins = 0;
+const esc = t => t.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const row = ([p,t]) => `<div class="it">${p.includes('.') ? `<img src="${esc(p)}" alt="">` : `<i>${p}</i>`}<span>${esc(t)}</span></div>`;
+function build(){
+  const items = [];
+  let last = -1;
+  for(let i=0;i<44;i++){ let k; do{ k=Math.floor(Math.random()*fake.length); }while(k===last); last=k; items.push(fake[k]); }
+  // 상품권 바로 앞뒤에 버핏/슈퍼카를 둬서 "아깝다!" 연출
+  items.push(fake[1], giftItem, fake[0], fake[2]);
+  target = items.length - 3;
+  reel.style.transition = 'none';
+  reel.style.transform = 'translateY(0)';
+  reel.innerHTML = items.map(row).join('');
+}
+function toDraw(){ show('draw'); build(); $('status').textContent=''; $('status').className='status'; $('spin').disabled=false; $('spin').textContent='뽑기 시작!'; }
+
+const wait = ms => new Promise(r=>setTimeout(r,ms));
+const move = (y,t,ease)=>{ reel.style.transition = t ? `transform ${t}s ${ease}` : 'none'; reel.style.transform = `translateY(${y}px)`; };
+$('spin').addEventListener('click', async ()=>{
+  if(spinning) return;
+  spinning = true; spins++;
+  $('spin').disabled = true; $('spin').textContent = '두근두근…';
+  void reel.offsetHeight;
+  const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const carY = -((target+1) * H - H);
+  const final = -(target * H - H);
+  const st = $('status'), win_ = document.querySelector('.win');
+  if(spins===1 && !reduce){
+    // 1회차: 슈퍼카에 "당첨" → 오류 → 상품권으로 강제 이동
+    move(carY, 4.6, 'cubic-bezier(.15,.75,.25,1)');
+    await wait(4700);
+    st.textContent='🎉🎉 슈퍼카 당첨!!! 🎉🎉'; st.className='status yay'; win_.classList.add('flash'); confetti();
+    await wait(2200);
+    win_.classList.remove('flash');
+    st.textContent='…잠시만요'; st.className='status';
+    await wait(1200);
+    st.textContent='⚠️ 오류: 조카 통장 잔고 부족'; st.className='status err';
+    await wait(1800);
+    st.textContent='재추첨 중…';
+    move(final, 1.1, 'cubic-bezier(.3,1.6,.5,1)');
+    await wait(1400);
+  } else {
+    move(reduce?final:carY+40, reduce?0:4.6, 'cubic-bezier(.15,.75,.25,1)');
+    await wait(reduce?50:4800);
+    move(final, reduce?0:.9, 'cubic-bezier(.3,1.6,.5,1)');
+    await wait(reduce?100:1100);
+  }
+  spinning=false; win();
+});
+
+const lines = [
+  "슈퍼카는 내년에… 아마도요. 생일 진심으로 축하드려요!",
+  "다시 뽑으셔도 운명은 상품권이었습니다.",
+  "슈퍼카 사건은 기계 오류였습니다. 죄송합니다(?)",
+  "이 기계는 상품권밖에 모르나 봐요.",
+  "버핏 할아버지가 요즘 바쁘시대요. 상품권으로 참아 주세요!",
+  "기계 고장 아니에요. 원래 이래요."
+];
+function win(){
+  $('msg').textContent = spins===1 ? MESSAGE : lines[(spins-1)%lines.length];
+  show('prize');
+  confetti();
+}
+$('again').addEventListener('click', toDraw);
+
+// ---- 컨페티 ----
+const cv = $('fx'), cx = cv.getContext('2d');
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const dpr = devicePixelRatio||1;
+  cv.width = innerWidth*dpr; cv.height = innerHeight*dpr; cx.setTransform(dpr,0,0,dpr,0,0);
+  const cols = ['#ff3d7f','#3a86ff','#ffd23f','#06d6a0','#ffffff'];
+  const ps = Array.from({length:160},()=>({x:innerWidth/2,y:innerHeight*0.35,vx:(Math.random()-.5)*14,vy:Math.random()*-14-4,r:Math.random()*6+4,c:cols[Math.random()*5|0],a:Math.random()*6,s:(Math.random()-.5)*.3}));
+  let t=0;
+  (function f(){
+    cx.clearRect(0,0,innerWidth,innerHeight);
+    ps.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.s;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore();});
+    if(++t<200) requestAnimationFrame(f); else cx.clearRect(0,0,innerWidth,innerHeight);
+  })();
+}
+}
+</script>
+</body>
+</html>
