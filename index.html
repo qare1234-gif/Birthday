@@ -235,34 +235,17 @@ $('spin').addEventListener('click', async ()=>{
   const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const carY = -((target+1) * H - H);
   const final = -(target * H - H);
-  const st = $('status'), win_ = document.querySelector('.win');
-  if(spins===1 && !reduce){
-    // 1회차: 슈퍼카에 "당첨" → 오류 → 상품권으로 강제 이동
-    move(carY, 4.6, 'cubic-bezier(.15,.75,.25,1)');
-    await wait(4700);
-    st.textContent='🎉🎉 슈퍼카 당첨!!! 🎉🎉'; st.className='status yay'; win_.classList.add('flash'); confetti();
-    await wait(2200);
-    win_.classList.remove('flash');
-    st.textContent='…잠시만요'; st.className='status';
-    await wait(1200);
-    st.textContent='⚠️ 오류: 조카 통장 잔고 부족'; st.className='status err';
-    await wait(1800);
-    st.textContent='재추첨 중…';
-    move(final, 1.1, 'cubic-bezier(.3,1.6,.5,1)');
-    await wait(1400);
-  } else {
+
     move(reduce?final:carY+40, reduce?0:4.6, 'cubic-bezier(.15,.75,.25,1)');
     await wait(reduce?50:4800);
     move(final, reduce?0:.9, 'cubic-bezier(.3,1.6,.5,1)');
     await wait(reduce?100:1100);
-  }
   spinning=false; win();
 });
 
 const lines = [
   "슈퍼카는 내년에… 아마도요. 생일 진심으로 축하드려요!",
   "다시 뽑으셔도 운명은 상품권이었습니다.",
-  "슈퍼카 사건은 기계 오류였습니다. 죄송합니다(?)",
   "이 기계는 상품권밖에 모르나 봐요.",
   "버핏 할아버지가 요즘 바쁘시대요. 상품권으로 참아 주세요!",
   "기계 고장 아니에요. 원래 이래요."
